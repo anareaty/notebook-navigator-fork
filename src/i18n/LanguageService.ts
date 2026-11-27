@@ -137,6 +137,14 @@ export class LanguageService {
         }
         // The request can settle before plugin unload while this continuation runs after it.
         if (this.controller.signal.aborted) return;
+
+
+        if (!locales) {
+            // Если не удалось загрузить языки, пытаемся найти локальный файл в папке плагина
+            locales = await this.requestLocalPack()
+        }
+
+
         if (!locales) {
             this.useEnglishForSession();
             return;
@@ -173,6 +181,37 @@ export class LanguageService {
             return null;
         }
     }
+
+
+
+    private async requestLocalPack(): Promise<Record<string, unknown> | null> {
+        try {
+            //@ts-ignore
+            let jsonText = await window.app.vault.adapter.read(".obsidian/plugins/notebook-navigator/languages.json")
+
+            if (!jsonText) {
+                throw new Error('Локальный файл с языками не найден');
+            }
+            
+            const pack: unknown = JSON.parse(jsonText)
+            if (!isRecord(pack) || pack.version !== this.version || pack.id !== LANGUAGE_DATA_ID || !isRecord(pack.locales)) {
+                throw new Error('Language pack does not match the installed plugin');
+            }
+            const locales = sanitizeRecord(pack.locales);
+            const codes = Object.keys(LANGUAGE_METADATA);
+            if (Object.keys(locales).length !== codes.length || !codes.every(locale => isLanguageData(locales[locale]))) {
+                throw new Error('Language pack contains invalid translations');
+            }
+            return locales;
+        } catch (error) {
+            if (!this.controller.signal.aborted) console.error('Failed to download language data:', error);
+            return null;
+        }
+    }
+
+
+
+
 
     /** Stores a validated pack with its own bounded wait. Starts no new write after plugin unload and never rejects. */
     private async cachePack(locales: Record<string, unknown>): Promise<void> {
