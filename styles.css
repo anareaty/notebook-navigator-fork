@@ -890,7 +890,7 @@ body {
 
 .nn-header-actions-profile {
     gap: 8px;
-    flex: 1 1 auto;
+    flex: 1 0 auto;
     overflow: hidden;
 }
 

@@ -141,6 +141,32 @@ export const NavigationPaneHeader = React.memo(function NavigationPaneHeader({
         return null;
     }
 
+
+
+    
+
+
+
+    const switchSidebarWidth = (dualPanePreference: boolean) => {
+        const sidebar = document.querySelector(".workspace-split.mod-left-split")
+        const wideW = 550
+        const narrowW = 300
+
+        if (sidebar instanceof HTMLElement) {
+            if (dualPanePreference) {
+                sidebar.style.width = narrowW + "px";
+            } else {
+                sidebar.style.width = wideW + "px";
+            }
+        }
+    }
+
+
+
+
+
+
+
     return (
         <div className="nn-pane-header">
             <div className="nn-header-actions nn-header-actions--space-between">
@@ -151,6 +177,7 @@ export const NavigationPaneHeader = React.memo(function NavigationPaneHeader({
                             aria-label={dualPanePreference ? strings.paneHeader.showSinglePane : strings.paneHeader.showDualPane}
                             onClick={() => {
                                 plugin.setDualPanePreference(!dualPanePreference);
+                                switchSidebarWidth(dualPanePreference)
                             }}
                             tabIndex={-1}
                             type="button"
