@@ -20,6 +20,7 @@ import { getLanguage } from 'obsidian';
 import { STRINGS_EN } from './locales/en';
 import { LANGUAGE_METADATA, type LanguageCode } from './localeMetadata';
 import { sanitizeRecord } from '../utils/recordUtils';
+import { requireApiVersion } from 'obsidian';
 
 // Bootstrap labels are bundled in localeMetadata before the full language data is available.
 // unused-strings keep language settings.items.dateFormat.placeholder settings.items.timeFormat.placeholder
@@ -29,6 +30,13 @@ type TranslationStrings = typeof STRINGS_EN;
 export let strings: TranslationStrings = STRINGS_EN;
 
 export function getCurrentLanguage(): string {
+    let locale: string
+    if (requireApiVersion("1.8.7")) {
+      locale = getLanguage();
+    } else {
+      locale = window.localStorage.language
+    }
+
     return getLanguage();
 }
 
