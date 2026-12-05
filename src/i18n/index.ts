@@ -37,7 +37,7 @@ export function getCurrentLanguage(): string {
       locale = window.localStorage.language
     }
 
-    return getLanguage();
+    return locale;
 }
 
 export function getLanguageCode(): LanguageCode {
