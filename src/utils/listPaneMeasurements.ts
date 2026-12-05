@@ -714,6 +714,27 @@ export function getPropertyRowCount({
         frontmatterPropertyRowCount = propertySummary.separateRowCount;
     }
 
+
+    
+    
+
+    // Если свойства и подсчёт слов умещаются на одной строке, не добавляем дополнительную высоту
+    if (propertySummary) {
+        let combinedCount = propertySummary.separateRowCount
+        if (wordCountEnabled) combinedCount = combinedCount + 1
+        if (characterCountEnabled) combinedCount = combinedCount + 1
+
+        if (combinedCount < 4) {
+            return 1
+        }
+    } 
+
+
+
+
+
+
+
     if (frontmatterPropertyRowCount === 0) {
         return textCountRowCount;
     }

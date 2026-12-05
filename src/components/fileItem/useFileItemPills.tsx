@@ -856,11 +856,19 @@ export function useFileItemPills({
                 (pill.linkTarget?.kind === 'internal' && settings.enablePropertyInternalLinks) ||
                 (pill.linkTarget?.kind === 'external' && settings.enablePropertyExternalLinks);
             const isClickable = canNavigateToProperty || isPropertyLink;
+
+            // Добавить классы к элементам подсчёта слов и символов
+
+            const isWordCount = !pill.propertyNodeId && pill.iconId == "sigma"
+            const isCharCount = !pill.propertyNodeId && pill.iconId == "type"
+            
             const className = [
                 'nn-file-tag',
                 'nn-file-property',
                 isClickable ? 'nn-clickable-tag' : '',
-                isPropertyLink ? 'nn-file-property-link' : ''
+                isPropertyLink ? 'nn-file-property-link' : '',
+                isWordCount ? 'nn-file-wordcount' : '',
+                isCharCount ? 'nn-file-character-count' : ''
             ]
                 .filter(classToken => classToken.length > 0)
                 .join(' ');
@@ -972,8 +980,39 @@ export function useFileItemPills({
         return <div className="nn-file-property-row">{textCountPropertyPills.map(renderPropertyPill)}</div>;
     }, [renderPropertyPill, shouldShowTextCountProperty, textCountPropertyPills]);
 
+
+
+
+
+
+    const propertyRowsNodeCombined = useMemo(() => {
+        if (!shouldShowProperty && !shouldShowTextCountProperty) {
+            return null;
+        }
+
+        const combinedPills = propertyPills.concat(textCountPropertyPills)
+
+        return <div className="nn-file-property-row">{combinedPills.map(renderPropertyPill)}</div>;
+    }, [propertyPills, propertyRows, renderPropertyPill, settings.showPropertiesOnSeparateRows, shouldShowProperty]);
+
+
+    
+
     const pillRows = useMemo(() => {
-        return (
+
+        // Если свойств мало, нужно попытаться уместить свойства и подсчёт слов на одной строке для компактности
+
+        if (propertyPills.length + textCountPropertyPills.length < 4 && !settings.showPropertiesOnSeparateRows) {
+            // Умещаем на одной строке
+            return (
+            <>
+                {tagRows}
+                {propertyRowsNodeCombined}
+            </>
+        );
+        } 
+            // Слишком много свойств, оставляем на разных строках
+            return (
             <>
                 {tagRows}
                 {propertyRowsNode}
