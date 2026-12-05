@@ -73,6 +73,30 @@
     border-radius: min(10px, var(--nn-theme-file-property-border-radius));
 }
 
+
+
+
+
+/* Сдвинуть подсчёт слов и символов вправо */
+
+.nn-file-property:not(.nn-file-wordcount) + .nn-file-wordcount,
+.nn-file-wordcount:first-child {
+    margin-left: auto;
+}
+
+.nn-file-property:not(.nn-file-character-count, .nn-file-wordcount) + .nn-file-character-count,
+.nn-file-character-count:first-child {
+    margin-left: auto;
+}
+
+.nn-file-wordcount, .nn-file-character-count {
+    border-radius: 4px;
+}
+
+
+
+
+
 .nn-file-tag[data-has-background='true'] {
     background-color: var(--nn-theme-nav-bg);
     background-image: linear-gradient(var(--nn-file-tag-custom-bg, transparent), var(--nn-file-tag-custom-bg, transparent));
@@ -94,6 +118,10 @@
 /* Tag pill hover effect - darken/lighten all tags on hover */
 .nn-file-tag.nn-clickable-tag:hover {
     filter: brightness(0.9);
+}
+
+.nn-file-tags .nn-file-tag.nn-clickable-tag:hover {
+    background-color: var(--tag-background-hover);
 }
 
 /* Clickable tag styling */

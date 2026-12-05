@@ -284,15 +284,15 @@ The background, border and name colors also apply to a selected note shortcut in
 
 | Variable | Default | Description |
 | --- | --- | --- |
-| `--nn-theme-file-tag-color` | `var(--nn-theme-foreground-faded)` | Default tag pill text color |
+| `--nn-theme-file-tag-color` | `var(--tag-color)` | Default tag pill text color |
 | `--nn-theme-file-tag-custom-color-text-color` | `var(--nn-theme-navitem-name-color)` | Tag pill text color with a custom background but no custom text color |
 | `--nn-theme-file-property-color` | `var(--nn-theme-foreground-faded)` | Default property pill text color |
 | `--nn-theme-file-tag-font-weight` | `400` | Tag and property pill text font weight without custom text colors |
-| `--nn-theme-file-tag-bg` | `transparent` | Default tag pill background |
+| `--nn-theme-file-tag-bg` | `var(--tag-background)` | Default tag pill background |
 | `--nn-theme-file-tag-border-radius` | `10px` | Tag pill corner radius (0-10px) |
-| `--nn-theme-file-property-bg` | `transparent` | Default property pill background |
+| `--nn-theme-file-property-bg` | `var(--background-secondary)` | Default property pill background |
 | `--nn-theme-file-property-border-radius` | `10px` | Property pill corner radius (0-10px) |
-| `--nn-theme-file-pill-border-width` | `1px` | Tag and property pill border width |
+| `--nn-theme-file-pill-border-width` | `0px` | Tag and property pill border width |
 | `--nn-theme-file-tag-border-color` | `color-mix(in srgb, var(--nn-theme-foreground) 30%, transparent)` | Tag pill border color without custom colors |
 | `--nn-theme-file-property-border-color` | `var(--nn-theme-file-tag-border-color)` | Property pill border color without custom colors |
 | `--nn-theme-file-selected-tag-color` | `var(--nn-theme-foreground-muted)` | Selected tag pill text color |
@@ -369,8 +369,8 @@ These variables are shared by the navigation and list panes.
 | --- | --- | --- |
 | `--nn-theme-calendar-weekend-bg` | `color-mix(in srgb, var(--nn-theme-foreground) 10%, transparent)` | Weekend day background |
 | `--nn-theme-calendar-hover-bg` | `var(--background-modifier-hover)` | Calendar button and day background when hovered |
-| `--nn-theme-calendar-day-today-color` | `var(--nn-theme-calendar-day-in-month-color)` | Today text color |
-| `--nn-theme-calendar-day-today-bg` | `var(--text-selection)` | Today highlight background |
+| `--nn-theme-calendar-day-today-color` | `var(--text-on-accent)` | Today text color |
+| `--nn-theme-calendar-day-today-bg` | `var(--interactive-accent)` | Today highlight background |
 | `--nn-theme-calendar-day-active-border-color` | `var(--interactive-accent)` | Selection outline color |
 | `--nn-theme-calendar-day-active-border-width` | `2px` | Selection outline thickness |
 
@@ -379,7 +379,7 @@ These variables are shared by the navigation and list panes.
 | Variable | Default | Description |
 | --- | --- | --- |
 | `--nn-theme-calendar-note-indicator-color` | `var(--nn-theme-foreground-faded)` | Daily note indicator color |
-| `--nn-theme-calendar-unfinished-task-indicator-color` | `var(--nn-theme-calendar-note-indicator-color)` | Unfinished task indicator color |
+| `--nn-theme-calendar-unfinished-task-indicator-color` | `var(--interactive-accent)` | Unfinished task indicator color |
 | `--nn-theme-calendar-feature-image-text-color` | `white` | Feature image day text color |
 | `--nn-theme-calendar-feature-image-overlay-color` | `rgb(0 0 0 / 0.05)` in light mode, `rgb(0 0 0 / 0.3)` in dark mode | Feature image overlay color |
 
@@ -532,7 +532,7 @@ supported by Notebook Navigator:
   --nn-theme-file-tag-border-radius: 3px;
   --nn-theme-file-property-bg: #383a3e;
   --nn-theme-file-property-border-radius: 3px;
-  --nn-theme-file-pill-border-width: 1px;
+  --nn-theme-file-pill-border-width: 0px;
   --nn-theme-file-tag-border-color: rgba(255, 255, 255, 0.2);
   --nn-theme-file-property-border-color: rgba(255, 255, 255, 0.2);
   --nn-theme-file-selected-tag-color: #ffffff;

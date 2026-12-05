@@ -37,16 +37,17 @@
     --nn-calendar-padding: 8px;
     --nn-calendar-safe-area: 0px;
     --nn-calendar-border-width: 1px;
-    --nn-calendar-weeknumber-column-width: 28px;
+    --nn-calendar-weeknumber-column-width: 30px;
     --nn-calendar-weeknumber-padding-right: 4px;
     --nn-calendar-note-indicator-size: 15%;
     --nn-calendar-note-indicator-max-size: 5px;
-    --nn-calendar-note-indicator-center-offset: clamp(6px, calc(var(--nn-calendar-day-font-size) * 0.65), 12px);
+    --nn-calendar-note-indicator-center-offset: 6px;
+    --nn-calendar-task-indicator-center-offset: 5px;
     --nn-calendar-task-indicator-offset-x: clamp(5px, calc(var(--nn-calendar-day-font-size) * 0.42), 9px);
     --nn-calendar-weekend-corner-radius: 6px;
-    --nn-calendar-cell-radius: 6px;
+    --nn-calendar-cell-radius: 4px;
     --nn-calendar-header-chip-bg: var(--nn-theme-nav-bg);
-    --nn-calendar-note-indicator-color: var(--nn-theme-calendar-note-indicator-color);
+    --nn-calendar-note-indicator-color: var(--text-muted);
     --nn-calendar-task-indicator-color: var(--nn-theme-calendar-unfinished-task-indicator-color);
     --nn-calendar-active-editor-border-color: var(--nn-theme-calendar-day-active-border-color);
     --nn-calendar-active-editor-border-width: var(--nn-theme-calendar-day-active-border-width);
@@ -89,7 +90,7 @@
     --nn-calendar-weeknumber-font-size: var(--nn-calendar-day-font-size);
     --nn-calendar-weeknumber-column-width: clamp(20px, 9cqw, 44px);
     --nn-calendar-weeknumber-padding-right: clamp(2px, 1.2cqw, 8px);
-    --nn-calendar-note-indicator-center-offset: clamp(4px, calc(var(--nn-calendar-day-font-size) * 0.65), 12px);
+    --nn-calendar-note-indicator-center-offset: 6px;
     display: flex;
     flex-direction: column;
     gap: var(--nn-calendar-section-gap);
@@ -131,6 +132,25 @@
     position: relative;
     z-index: 1;
 }
+
+
+
+
+.nn-navigation-calendar-period-month,
+.nn-navigation-calendar-period-year {
+    font-family: var(--h3-font) !important;
+    font-size: var(--h3-size) !important;
+    font-weight: 500 !important;
+}
+
+.nn-navigation-calendar-period-year {
+    color: var(--interactive-accent) !important;
+}
+
+.nn-navigation-calendar-period-month::first-letter {
+    text-transform: capitalize;
+}
+
 
 .nn-navigation-calendar-month .nn-navigation-calendar-period-month {
     flex: 0 1 auto;
@@ -561,10 +581,12 @@ button.nn-navigation-calendar-year-month {
     display: block;
 }
 
+/*
 .nn-navigation-calendar-year-month.has-daily-note.has-unfinished-tasks:not(.has-feature-image):not(.has-feature-image-key)
     .nn-navigation-calendar-year-month-unfinished-task-indicator {
     transform: translate(calc(-50% + (var(--nn-calendar-task-indicator-offset-x) / 2)), var(--nn-calendar-note-indicator-center-offset));
 }
+*/
 
 .nn-navigation-calendar-year-month.has-unfinished-tasks.has-feature-image .nn-navigation-calendar-year-month-unfinished-task-indicator,
 .nn-navigation-calendar-year-month.has-unfinished-tasks.has-feature-image-key .nn-navigation-calendar-year-month-unfinished-task-indicator {
@@ -669,6 +691,7 @@ button.nn-navigation-calendar-year-month {
     grid-template-columns: repeat(7, minmax(0, 1fr));
     gap: 0 1px;
     align-items: center;
+    height: 34px !important;
 }
 
 .nn-navigation-calendar-weeks[data-weeknumbers='true'] .nn-navigation-calendar-week {
@@ -682,7 +705,7 @@ button.nn-navigation-calendar-year-month {
 .nn-navigation-calendar-weeknumber-divider {
     width: 1px;
     height: 100%;
-    background-color: var(--nn-theme-calendar-hover-bg);
+    background-color: transparent;
     pointer-events: none;
 }
 
@@ -705,22 +728,23 @@ button.nn-navigation-calendar-year-month {
 }
 
 .nn-navigation-calendar-weeknumber {
-    height: auto;
     align-self: stretch;
     display: flex;
     align-items: center;
-    justify-content: flex-end;
-    padding-right: var(--nn-calendar-weeknumber-padding-right);
     color: var(--nn-theme-calendar-week-color);
     font-size: var(--nn-calendar-weeknumber-font-size);
     font-weight: 400;
     line-height: 1;
     font-variant-numeric: tabular-nums;
+    height: 30px !important;
+    margin: 2px;
+    padding: 2px;
+    justify-content: center;
 }
 
 button.nn-navigation-calendar-weeknumber-button {
     width: 100%;
-    background-color: transparent;
+    background-color: var(--color-base-05);
 }
 
 .nn-navigation-calendar button.nn-navigation-calendar-weeknumber {
@@ -778,8 +802,9 @@ button.nn-navigation-calendar-weeknumber-button {
     position: relative;
     min-width: 0;
     width: 100%;
-    height: auto;
     aspect-ratio: 1 / 1;
+    height: 34px !important;
+    padding: 2px;
 }
 
 .nn-navigation-calendar-day-cell.is-weekend::before {
@@ -797,20 +822,12 @@ button.nn-navigation-calendar-weeknumber-button {
     z-index: 0;
 }
 
-.nn-navigation-calendar-day-cell.is-weekend.has-weekend-before::before {
-    inset-inline-start: -1px;
-}
-
 .nn-navigation-calendar-day-cell.is-weekend.has-weekend-after::before {
     inset-inline-end: -1px;
 }
 
 .nn-navigation-calendar-day-cell.is-weekend.has-weekend-above::before {
     inset-block-start: -1px;
-}
-
-.nn-navigation-calendar-day-cell.is-weekend.has-weekend-below::before {
-    inset-block-end: -1px;
 }
 
 .nn-navigation-calendar-day-cell.is-weekend.round-weekend-top-left::before {
@@ -831,14 +848,11 @@ button.nn-navigation-calendar-weeknumber-button {
 
 button.nn-navigation-calendar-day {
     position: relative;
-    height: auto;
     aspect-ratio: 1 / 1;
     box-sizing: border-box;
     min-width: 0;
     width: 100%;
-    padding: 0;
     display: flex;
-    align-items: center;
     justify-content: center;
     background-color: transparent;
     color: var(--nn-theme-calendar-day-in-month-color);
@@ -846,6 +860,9 @@ button.nn-navigation-calendar-day {
     background-position: center;
     background-repeat: no-repeat;
     z-index: 1;
+    height: 100% !important;
+    align-items: start;
+    padding: 6px;
 }
 
 .nn-navigation-calendar-day-spacer {
@@ -950,6 +967,7 @@ button.nn-navigation-calendar-day {
 
 .nn-navigation-calendar-day.is-outside-month:not(.has-feature-image):not(.has-feature-image-key) {
     color: var(--nn-theme-calendar-day-outside-month-color);
+    opacity: 0.6;
 }
 
 .nn-navigation-calendar[data-highlight-today='true']
@@ -967,7 +985,7 @@ button.nn-navigation-calendar-day {
     z-index: 0;
 }
 
-.nn-navigation-calendar-day.has-daily-note:not(.has-feature-image):not(.has-feature-image-key)::after {
+.nn-navigation-calendar-day.has-daily-note:not(.has-unfinished-tasks):not(.has-feature-image):not(.has-feature-image-key)::after {
     content: '';
     position: absolute;
     left: 50%;
@@ -987,9 +1005,11 @@ button.nn-navigation-calendar-day {
 }
 
 /* Center the two-indicator group horizontally when both note and unfinished-task indicators are visible. */
+/*
 .nn-navigation-calendar-day.has-daily-note.has-unfinished-tasks:not(.has-feature-image):not(.has-feature-image-key)::after {
     transform: translate(calc(-50% - (var(--nn-calendar-task-indicator-offset-x) / 2)), var(--nn-calendar-note-indicator-center-offset));
 }
+*/
 
 .nn-navigation-calendar-day-unfinished-task-indicator {
     display: none;
@@ -999,22 +1019,28 @@ button.nn-navigation-calendar-day {
     position: absolute;
     left: 50%;
     top: 50%;
-    transform: translate(-50%, var(--nn-calendar-note-indicator-center-offset));
-    height: min(var(--nn-calendar-note-indicator-size), var(--nn-calendar-note-indicator-max-size));
+    transform: translate(-50%, var(--nn-calendar-task-indicator-center-offset));
+    height: 7px;
     aspect-ratio: 1 / 1;
     width: auto;
     border-radius: 999px;
-    border: 1px solid var(--nn-calendar-task-indicator-color);
+    border: 2px solid var(--nn-calendar-task-indicator-color);
     background-color: transparent;
     z-index: 1;
     pointer-events: none;
     display: block;
 }
 
+.nn-navigation-calendar-day.is-today.has-unfinished-tasks .nn-navigation-calendar-day-unfinished-task-indicator {
+    border-color: var(--text-on-accent); 
+}
+
+/*
 .nn-navigation-calendar-day.has-daily-note.has-unfinished-tasks:not(.has-feature-image):not(.has-feature-image-key)
     .nn-navigation-calendar-day-unfinished-task-indicator {
     transform: translate(calc(-50% + (var(--nn-calendar-task-indicator-offset-x) / 2)), var(--nn-calendar-note-indicator-center-offset));
 }
+*/
 
 .nn-navigation-calendar-day.has-unfinished-tasks.has-feature-image .nn-navigation-calendar-day-unfinished-task-indicator,
 .nn-navigation-calendar-day.has-unfinished-tasks.has-feature-image-key .nn-navigation-calendar-day-unfinished-task-indicator {
@@ -1096,7 +1122,7 @@ button.nn-navigation-calendar-day {
    ======================================================================== */
 
 .nn-calendar-right-sidebar {
-    --nn-calendar-right-sidebar-bg: var(--background-secondary);
+    --nn-calendar-right-sidebar-bg: transparent;
     /* The sidebar never scrolls. The calendar height follows its width (square day cells and
        container-unit font sizes), so with overflow: auto the layout-consuming scrollbar on Windows
        and Linux shrinks the calendar until it fits, disappears, and reappears on the next hover

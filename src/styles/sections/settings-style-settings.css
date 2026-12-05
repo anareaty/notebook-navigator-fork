@@ -869,7 +869,7 @@ settings:
         title: Tag and property pill border width
         description: Border width on tag and custom property pills.
         type: variable-number-slider
-        default: 1
+        default: 0
         format: px
         min: 0
         max: 4

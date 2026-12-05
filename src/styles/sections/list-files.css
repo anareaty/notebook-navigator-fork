@@ -633,6 +633,11 @@
         var(--nn-theme-file-task-color, var(--nn-theme-file-date-color))
     );
     --nn-file-task-progress-current-weight: var(--nn-theme-file-task-complete-font-weight);
+    opacity: 0.5;
+}
+
+.nn-file-task-progress:not(.nn-file-task-progress--complete) {
+    --nn-file-task-progress-current-color: var(--interactive-accent) !important;
 }
 
 /* Task icon inherits the current color so it reflects the complete state when bar and count are hidden. */
