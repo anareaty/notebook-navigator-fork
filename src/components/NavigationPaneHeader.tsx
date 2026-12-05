@@ -144,20 +144,22 @@ export const NavigationPaneHeader = React.memo(function NavigationPaneHeader({
 
 
     
-
+    const setLeftSidebarWidth = (width: number) => {
+        //@ts-ignore
+        plugin.app.workspace.leftSplit.setSize(width)
+        //@ts-ignore
+        plugin.app.workspace.saveLayout()
+    }
 
 
     const switchSidebarWidth = (dualPanePreference: boolean) => {
-        const sidebar = document.querySelector(".workspace-split.mod-left-split")
-        const wideW = 550
-        const narrowW = 300
+        const wideW = 600
+        const narrowW = 350
 
-        if (sidebar instanceof HTMLElement) {
-            if (dualPanePreference) {
-                sidebar.style.width = narrowW + "px";
-            } else {
-                sidebar.style.width = wideW + "px";
-            }
+        if (dualPanePreference) {
+            setLeftSidebarWidth(narrowW)
+        } else {
+            setLeftSidebarWidth(wideW)
         }
     }
 
