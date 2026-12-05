@@ -66,7 +66,12 @@ export default class WorkspaceCoordinator {
         }
 
         // Split instead of reusing the current right sidebar leaf so file views stay intact.
-        const leaf = workspace.getRightLeaf(true) ?? workspace.getRightLeaf(false);
+        //const leaf = workspace.getRightLeaf(true) ?? workspace.getRightLeaf(false);
+
+        // Создать календарь в верхней части правой панели, не разделять
+        const leaf = workspace.getRightLeaf(false)
+
+
         if (!leaf) {
             return null;
         }
