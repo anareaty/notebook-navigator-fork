@@ -4745,17 +4745,6 @@ button.nn-navigation-calendar-day {
 
 
 
-/* Сдвинуть подсчёт слов и символов вправо */
-
-.nn-file-property:not(.nn-file-wordcount) + .nn-file-wordcount,
-.nn-file-wordcount:first-child {
-    margin-left: auto;
-}
-
-.nn-file-property:not(.nn-file-character-count, .nn-file-wordcount) + .nn-file-character-count,
-.nn-file-character-count:first-child {
-    margin-left: auto;
-}
 
 .nn-file-wordcount, .nn-file-character-count {
     border-radius: 4px;

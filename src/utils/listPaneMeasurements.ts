@@ -715,12 +715,19 @@ export function getPropertyRowCount({
     }
 
 
-    
+    let visiblePills = properties?.filter(p => {
+        console.log(p)
+        if (visiblePropertyKeys?.has(p.fieldKey)) {
+            return true
+        }
+        return false
+        
+    })
     
 
     // Если свойства и подсчёт слов умещаются на одной строке, не добавляем дополнительную высоту
-    if (propertySummary) {
-        let combinedCount = propertySummary.separateRowCount
+    if (visiblePills) {
+        let combinedCount = visiblePills.length
         if (wordCountEnabled) combinedCount = combinedCount + 1
         if (characterCountEnabled) combinedCount = combinedCount + 1
 
