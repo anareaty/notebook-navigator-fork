@@ -54,7 +54,8 @@ export function formatTextCount(count: number): string {
 }
 
 export function countWordsForNoteProperty(content: string, startIndex: number): number {
-    const text = startIndex > 0 ? content.slice(startIndex) : content;
+    let text = startIndex > 0 ? content.slice(startIndex) : content;
+    text = getCleanText(text)
     WORD_PATTERN.lastIndex = 0;
     let count = 0;
     while (WORD_PATTERN.exec(text)) {
@@ -96,7 +97,8 @@ function isCharacterCountWhitespace(char: string): boolean {
 }
 
 export function countCharactersForNoteProperty(content: string, startIndex: number): CharacterCountResult {
-    const text = startIndex > 0 ? content.slice(startIndex) : content;
+    let text = startIndex > 0 ? content.slice(startIndex) : content;
+    text = getCleanText(text)
     const withSpaces = text.length;
     let withoutSpaces = 0;
 
@@ -205,3 +207,15 @@ export function getWordCountDisplayText(params: {
         showTargetPercentage: params.showTargetPercentage
     });
 }
+
+
+
+function getCleanText(text: string): string {
+    text = text.replaceAll(/~~.+?~~/g, "")
+    text = text.replaceAll(/%%.+?%%/g, "")
+    text = text.replace(/^\s*-\s\[.\]\s.*$/gm, '')
+    text = text.replace(/^\s*>.*$/gm, '')
+    text = text.replaceAll(/(^|\n)```[^\s]*\n.*?\n```\n/g, "")
+    return text
+}
+
