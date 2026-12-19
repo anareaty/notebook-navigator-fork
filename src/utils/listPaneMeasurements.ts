@@ -716,7 +716,6 @@ export function getPropertyRowCount({
 
 
     let visiblePills = properties?.filter(p => {
-        console.log(p)
         if (visiblePropertyKeys?.has(p.fieldKey)) {
             return true
         }
