@@ -769,6 +769,17 @@ function buildListItemsInternal(
 
         unpinnedFiles.forEach(file => {
             const groupInfo = resolveFolderGroup(file);
+
+
+            // Группоровка по папке только верхнего уровня
+
+            if (!groupInfo.isCurrentFolder) {
+                if (groupInfo.folderSegments) {
+                    groupInfo.key = "folder:" + groupInfo.folderSegments[0].path
+                    groupInfo.folderSegments = [groupInfo.folderSegments[0]]
+                }
+            }
+            
             const group = folderGroups.get(groupInfo.key);
             if (group) {
                 group.files.push(file);
