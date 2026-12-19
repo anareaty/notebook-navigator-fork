@@ -74,7 +74,7 @@ export type BreadcrumbSegment =
           label: string;
           targetType: 'none';
           isLast: boolean;
-          targetPath?: undefined;
+          targetPath?: string | undefined;
       }
     | {
           label: string;
@@ -531,6 +531,7 @@ export function useListPaneTitle({ folderDecorationModel, fileItemPillDecoration
                     return {
                         label: segment.label,
                         targetType: 'none',
+                        targetPath: segment.path,
                         isLast: true
                     };
                 }

@@ -376,8 +376,9 @@ export const ListPaneHeader = React.memo(function ListPaneHeader({
         if (upSegment.targetType === 'folder') {
             upFolderPath = upSegment.targetPath
         }
+    } else if (breadcrumbSegments.length == 1 && breadcrumbSegments[0].targetPath) {
+        upFolderPath = "/"
     }
-
 
     let titleStyle = {
         color: "",
