@@ -100,6 +100,11 @@
     align-items: center;
     color: var(--nn-theme-list-header-icon-color);
     overflow: visible;
+
+    padding: 2px;
+    height: 20px;
+    width: 20px;
+    border-radius: 4px;
 }
 
 .nn-pane-header-icon svg {
@@ -230,12 +235,15 @@
     overflow-y: hidden;
     scroll-behavior: smooth;
     -webkit-overflow-scrolling: touch;
-    margin-left: 44px; /* Start right after the arrow button */
+    margin-left: 36px; /* Start right after the arrow button */
+
+    display: inline-flex;
+    align-items: center;
 }
 
 /* Add right margin when no icon for centering */
 .notebook-navigator-mobile .nn-mobile-header-no-icon .nn-breadcrumb-scroll {
-    margin-right: 44px;
+    margin-right: 12px;
 }
 
 .notebook-navigator-mobile .nn-breadcrumb-scroll::-webkit-scrollbar {
@@ -258,9 +266,9 @@
 .notebook-navigator-mobile button.nn-back-button {
     position: absolute;
     left: 0;
-    width: 44px;
+    width: 36px;
     height: 44px;
-    min-width: 44px;
+    min-width: 36px;
     min-height: 44px;
     padding: 10px;
     z-index: 1;

@@ -949,6 +949,11 @@ body {
     align-items: center;
     color: var(--nn-theme-list-header-icon-color);
     overflow: visible;
+
+    padding: 2px;
+    height: 20px;
+    width: 20px;
+    border-radius: 4px;
 }
 
 .nn-pane-header-icon svg {
@@ -1070,6 +1075,14 @@ body {
     align-items: center;
     width: 100%;
     height: 100%;
+
+    /*
+    padding-left: 44px;
+    margin-right: 20px;
+    overflow-y: hidden;
+    overflow-x: scroll;
+    */
+
 }
 
 /* Scrollable breadcrumb container */
@@ -1079,17 +1092,30 @@ body {
     overflow-y: hidden;
     scroll-behavior: smooth;
     -webkit-overflow-scrolling: touch;
-    margin-left: 44px; /* Start right after the arrow button */
+    margin-left: 36px; /* Start right after the arrow button */
+
+    display: inline-flex;
+    align-items: center;
 }
 
 /* Add right margin when no icon for centering */
 .notebook-navigator-mobile .nn-mobile-header-no-icon .nn-breadcrumb-scroll {
-    margin-right: 44px;
+    margin-right: 12px;
 }
 
 .notebook-navigator-mobile .nn-breadcrumb-scroll::-webkit-scrollbar {
     display: none;
 }
+
+
+
+
+
+
+
+
+
+
 
 /* Fade overlay positioned just right of back arrow */
 .notebook-navigator-mobile .nn-breadcrumb-fade {
@@ -1107,9 +1133,9 @@ body {
 .notebook-navigator-mobile button.nn-back-button {
     position: absolute;
     left: 0;
-    width: 44px;
+    width: 36px;
     height: 44px;
-    min-width: 44px;
+    min-width: 36px;
     min-height: 44px;
     padding: 10px;
     z-index: 1;
@@ -1467,6 +1493,12 @@ button.nn-icon-button {
     outline: none;
 }
 
+
+
+
+
+
+
 /* Desktop pane header buttons - enforce Obsidian-muted icon color */
 .nn-desktop .nn-pane-header .nn-icon-button {
     color: var(--nn-theme-header-button-icon-color);
@@ -1478,11 +1510,36 @@ button.nn-icon-button {
 
 /* Header buttons - match Obsidian's standard dimensions */
 .nn-header-actions button.nn-icon-button {
-    padding: 0 8px;
+    padding: 0 4px;
     width: auto;
-    min-width: 34px;
+    min-width: 26px;
     height: 25px;
 }
+
+
+.nn-header-actions button.nn-icon-button.nn-up-folder-button {
+    padding: 0 4px;
+    margin: 0 2px 0 -4px;
+    min-width: 24px;
+}
+
+
+button.nn-icon-button.nn-up-folder-button-mobile {
+    /*
+    padding: 0 4px;
+    
+    margin-left: -4px;
+    */
+    margin-right: 2px;
+    color: var(--nn-theme-mobile-list-header-link-color);
+}
+
+
+.notebook-navigator-mobile  .nn-up-folder-button-mobile + .nn-mobile-title {
+    padding-left: 2px;
+}
+
+
 
 /* Icon button hover state - subtle background on hover - desktop only */
 .nn-desktop button.nn-icon-button:hover {
@@ -1684,9 +1741,10 @@ button.nn-icon-button.nn-icon-button-active svg:not(.nn-vault-icon-svg) {
 }
 
 .nn-nav-list-spacer {
-    height: 8px;
+    height: 6px;
     flex-shrink: 0;
     position: relative;
+    border-bottom: 1px solid var(--background-modifier-border);
 }
 
 .nn-nav-root-spacer {
@@ -1883,6 +1941,9 @@ button.nn-icon-button.nn-icon-button-active svg:not(.nn-vault-icon-svg) {
     border-radius: 3px;
     pointer-events: none;
 }
+
+
+
 
 .notebook-navigator-mobile .nn-shortcut-pinned {
     background-color: var(--nn-theme-nav-bg);
@@ -2156,15 +2217,20 @@ button.nn-icon-button.nn-icon-button-active svg:not(.nn-vault-icon-svg) {
     justify-content: center;
     flex-shrink: 0;
     color: var(--nn-theme-navitem-chevron-color);
+    opacity: 0.1;
 }
 
 /* Larger touch targets for chevrons on mobile */
 .notebook-navigator-mobile .nn-navitem-chevron {
-    width: 32px;
-    height: 32px;
+    width: 20px;
+    height: 20px;
     display: flex;
     align-items: center;
     justify-content: center;
+}
+
+.notebook-navigator-mobile .nn-navitem-chevron {
+    --nn-nav-icon-size: 16px;
 }
 
 /* Chevron states for folders without children */
@@ -2178,6 +2244,10 @@ button.nn-icon-button.nn-icon-button-active svg:not(.nn-vault-icon-svg) {
     visibility: visible;
 }
 
+
+
+
+
 /* Folder icon - displays folder open/closed or custom icons */
 .nn-navitem-icon {
     margin-inline-end: 8px;
@@ -2185,13 +2255,29 @@ button.nn-icon-button.nn-icon-button-active svg:not(.nn-vault-icon-svg) {
     color: var(--nn-theme-navitem-icon-color);
     display: flex;
     align-items: center;
-
     background-color: var(--nn-navitem-custom-bg-color);
     border-radius: 4px;
-    height: 20px;
-    width: 20px;
-    padding: 2px;
+    height: 22px;
+    width: 22px;
+    padding: 3px;
 }
+
+
+.is-mobile .nn-navitem-icon {
+    height: 32px;
+    width: 32px;
+    padding: 6px;
+    border-radius: 6px;
+}
+
+
+.nn-has-custom-background .nn-navitem-icon {
+    border: 1px solid;
+}
+
+
+
+
 
 .nn-navitem-icon svg {
     width: var(--nn-nav-icon-size);
@@ -4745,6 +4831,17 @@ button.nn-navigation-calendar-day {
 
 
 
+/* Сдвинуть подсчёт слов и символов вправо */
+
+.nn-file-property:not(.nn-file-wordcount) + .nn-file-wordcount,
+.nn-file-wordcount:first-child {
+    margin-left: auto;
+}
+
+.nn-file-property:not(.nn-file-character-count, .nn-file-wordcount) + .nn-file-character-count,
+.nn-file-character-count:first-child {
+    margin-left: auto;
+}
 
 .nn-file-wordcount, .nn-file-character-count {
     border-radius: 4px;
@@ -9553,7 +9650,7 @@ button.nn-youtube-button svg {
 /* Mobile folder content padding adjustment for proper selection height */
 .notebook-navigator-mobile .nn-navitem-content {
     padding: 0 var(--nn-nav-item-padding-horizontal);
-    padding-inline-start: 4px;
+    padding-inline-start: 2px;
     height: 100%;
 }
 

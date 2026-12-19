@@ -196,15 +196,20 @@
     justify-content: center;
     flex-shrink: 0;
     color: var(--nn-theme-navitem-chevron-color);
+    opacity: 0.1;
 }
 
 /* Larger touch targets for chevrons on mobile */
 .notebook-navigator-mobile .nn-navitem-chevron {
-    width: 32px;
-    height: 32px;
+    width: 20px;
+    height: 20px;
     display: flex;
     align-items: center;
     justify-content: center;
+}
+
+.notebook-navigator-mobile .nn-navitem-chevron {
+    --nn-nav-icon-size: 16px;
 }
 
 /* Chevron states for folders without children */
@@ -225,13 +230,27 @@
     color: var(--nn-theme-navitem-icon-color);
     display: flex;
     align-items: center;
-
     background-color: var(--nn-navitem-custom-bg-color);
     border-radius: 4px;
-    height: 20px;
-    width: 20px;
-    padding: 2px;
+    height: 22px;
+    width: 22px;
+    padding: 3px;
 }
+
+
+.is-mobile .nn-navitem-icon {
+    height: 32px;
+    width: 32px;
+    padding: 6px;
+    border-radius: 6px;
+}
+
+
+.nn-has-custom-background .nn-navitem-icon {
+    border: 1px solid;
+}
+
+
 
 .nn-navitem-icon svg {
     width: var(--nn-nav-icon-size);

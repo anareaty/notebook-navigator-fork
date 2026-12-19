@@ -17,9 +17,10 @@
 }
 
 .nn-nav-list-spacer {
-    height: 8px;
+    height: 6px;
     flex-shrink: 0;
     position: relative;
+    border-bottom: 1px solid var(--background-modifier-border);
 }
 
 .nn-nav-root-spacer {

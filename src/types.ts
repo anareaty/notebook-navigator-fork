@@ -202,7 +202,7 @@ export const NAVPANE_MEASUREMENTS = {
 
     // Spacers
     topSpacer: 8,
-    listSpacer: 8,
+    listSpacer: 12,
     bottomSpacer: 20
 };
 

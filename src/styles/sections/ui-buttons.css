@@ -31,11 +31,31 @@ button.nn-icon-button {
 
 /* Header buttons - match Obsidian's standard dimensions */
 .nn-header-actions button.nn-icon-button {
-    padding: 0 8px;
+    padding: 0 4px;
     width: auto;
-    min-width: 34px;
+    min-width: 26px;
     height: 25px;
 }
+
+
+.nn-header-actions button.nn-icon-button.nn-up-folder-button {
+    padding: 0 4px;
+    margin: 0 2px 0 -4px;
+    min-width: 24px;
+}
+
+
+button.nn-icon-button.nn-up-folder-button-mobile {
+    margin-right: 2px;
+    color: var(--nn-theme-mobile-list-header-link-color);
+}
+
+
+.notebook-navigator-mobile  .nn-up-folder-button-mobile + .nn-mobile-title {
+    padding-left: 2px;
+}
+
+
 
 /* Icon button hover state - subtle background on hover - desktop only */
 .nn-desktop button.nn-icon-button:hover {
