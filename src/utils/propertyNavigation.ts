@@ -120,6 +120,11 @@ export function navigateToProperty(
         return null;
     }
 
+
+    // Никогда не разворачивать дерево свойств автоматически
+
+    /*
+
     if (env.showProperties && env.showAllPropertiesFolder && !env.expandedVirtualFolders.has(PROPERTIES_ROOT_VIRTUAL_FOLDER_ID)) {
         const nextExpanded = new Set(env.expandedVirtualFolders);
         nextExpanded.add(PROPERTIES_ROOT_VIRTUAL_FOLDER_ID);
@@ -143,6 +148,11 @@ export function navigateToProperty(
             dispatch: env.expansionDispatch
         });
     }
+
+    */
+
+
+
 
     selectPropertyAndFocus(env, resolvedNodeId, options);
 

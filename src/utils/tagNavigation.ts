@@ -105,6 +105,11 @@ export function navigateToTag(env: TagNavigationEnvironment, tagPath: string, op
         }
     }
 
+
+    // Никогда не разворачивать дерево тэгов автоматически
+
+    /*
+
     if (env.showTags && env.showAllTagsFolder && !env.expandedVirtualFolders.has(TAGS_ROOT_VIRTUAL_FOLDER_ID)) {
         const nextExpanded = new Set(env.expandedVirtualFolders);
         nextExpanded.add(TAGS_ROOT_VIRTUAL_FOLDER_ID);
@@ -123,6 +128,8 @@ export function navigateToTag(env: TagNavigationEnvironment, tagPath: string, op
             });
         }
     }
+    
+    */
 
     selectTagAndFocus(env, canonicalPath, options);
 
