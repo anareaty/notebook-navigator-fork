@@ -66,7 +66,8 @@ export const parseDateFieldPrefix = (value: string): { field: DateFilterField; p
         return { field: 'modified', prefix: 'modified:', remainder: value.slice('modified:'.length) };
     }
 
-    return { field: 'default', prefix: '', remainder: value };
+    // По умолчанию искать дату создания, а не изменения
+    return { field: 'created', prefix: '', remainder: value };
 };
 
 // Cached result of locale-based day/month order detection
@@ -546,6 +547,7 @@ export function fileMatchesDateFilterTokens(
     date: { created: number; modified: number; defaultField: 'created' | 'modified' },
     tokens: FilterSearchTokens
 ): boolean {
+
     if (tokens.dateRanges.length === 0 && tokens.excludeDateRanges.length === 0) {
         return true;
     }
