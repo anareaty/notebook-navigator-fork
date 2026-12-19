@@ -53,6 +53,7 @@ interface ListPaneHeaderProps {
     iconName: string;
     showIcon: boolean;
     titleColor?: string;
+    titleBgColor?: string;
 }
 
 export const ListPaneHeader = React.memo(function ListPaneHeader({
@@ -69,7 +70,8 @@ export const ListPaneHeader = React.memo(function ListPaneHeader({
     breadcrumbSegments,
     iconName,
     showIcon,
-    titleColor
+    titleColor,
+    titleBgColor
 }: ListPaneHeaderProps) {
     const iconRef = React.useRef<HTMLSpanElement | null>(null);
     const { app, plugin } = useServices();
@@ -133,7 +135,7 @@ export const ListPaneHeader = React.memo(function ListPaneHeader({
         showNewNoteButton;
 
     const backIconId = useMemo(() => {
-        return Platform.isAndroidApp ? 'arrow-left' : 'chevron-left';
+        return Platform.isAndroidApp ? 'arrow-left' : 'panel-left-close';
     }, []);
 
     const sortIconId = useMemo(() => {
@@ -359,6 +361,44 @@ export const ListPaneHeader = React.memo(function ListPaneHeader({
         }
     }, [useMobileChrome]);
 
+
+
+
+    let titleSegment = breadcrumbSegments[breadcrumbSegments.length - 1] 
+    let titleName = titleSegment.label
+
+
+
+
+    let upFolderPath = ""
+    if (breadcrumbSegments.length > 1) {
+        let upSegment = breadcrumbSegments[breadcrumbSegments.length - 2]
+        if (upSegment.targetType === 'folder') {
+            upFolderPath = upSegment.targetPath
+        }
+    }
+
+
+    let titleStyle = {
+        color: "",
+        backgroundColor: "",
+        border: "none"
+    }
+
+    if (titleColor) {
+        titleStyle.color = titleColor
+    }
+
+    if (titleBgColor) {
+        titleStyle.backgroundColor = titleBgColor
+        titleStyle.border = "1px solid currentcolor"
+    }
+
+
+
+
+    
+
     if (useMobileChrome) {
         // Simplified header with back button and breadcrumb path - actions live in the tab bar.
         // Phones are always single pane, so the back button always has a navigation view to
@@ -378,9 +418,21 @@ export const ListPaneHeader = React.memo(function ListPaneHeader({
                     >
                         <ServiceIcon iconId={backIconId} aria-hidden={true} />
                     </button>
-                    {showFade && <div className="nn-breadcrumb-fade" />}
-                    <div ref={scrollContainerRef} className="nn-breadcrumb-scroll" onScroll={handleScroll}>
-                        <span className="nn-mobile-title">{breadcrumbContent}</span>
+                    <div className="nn-breadcrumb-scroll">
+                    {showBackButton && upFolderPath && (
+                        <button
+                            className="nn-icon-button nn-up-folder-button-mobile"
+                            onClick={() => {
+                                const targetFolder = app.vault.getFolderByPath(upFolderPath)
+                                if (targetFolder) {
+                                    selectionDispatch({ type: 'SET_SELECTED_FOLDER', folder: targetFolder });
+                                }
+                            }}
+                        >
+                            <ServiceIcon iconId={"chevron-up"} aria-hidden={true} />
+                        </button>
+                    )}
+                    <span className="nn-mobile-title">{titleName}</span>
                     </div>
                 </div>
             </div>
@@ -408,11 +460,26 @@ export const ListPaneHeader = React.memo(function ListPaneHeader({
                     </button>
                 ) : null}
                 <span className="nn-pane-header-title">
+
+                    {showBackButton && upFolderPath && (
+                        <button
+                            className="nn-icon-button nn-up-folder-button"
+                            onClick={() => {
+                                const targetFolder = app.vault.getFolderByPath(upFolderPath)
+                                if (targetFolder) {
+                                    selectionDispatch({ type: 'SET_SELECTED_FOLDER', folder: targetFolder });
+                                }
+                            }}
+                        >
+                            <ServiceIcon iconId={"chevron-up"} aria-hidden={true} />
+                        </button>
+                    )}
+
                     {shouldShowHeaderIcon && (
-                        <span ref={iconRef} className="nn-pane-header-icon" style={titleColor ? { color: titleColor } : undefined} />
+                        <span ref={iconRef} className="nn-pane-header-icon" style={titleStyle} />
                     )}
                     {shouldShowHeaderTitle && (
-                        <span className="nn-pane-header-text" style={titleColor ? { color: titleColor } : undefined}>
+                        <span className="nn-pane-header-text">
                             {breadcrumbContent}
                         </span>
                     )}

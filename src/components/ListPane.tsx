@@ -278,7 +278,7 @@ function ListPaneTitleChrome({
     fileItemPillDecorationModel,
     children
 }: ListPaneTitleChromeProps) {
-    const { desktopTitle, breadcrumbSegments, iconName, showIcon, titleColor } = useListPaneTitle({
+    const { desktopTitle, breadcrumbSegments, iconName, showIcon, titleColor, titleBgColor } = useListPaneTitle({
         folderDecorationModel,
         fileItemPillDecorationModel
     });
@@ -299,6 +299,8 @@ function ListPaneTitleChrome({
                 iconName={iconName}
                 showIcon={showIcon}
                 titleColor={titleColor}
+                titleBgColor={titleBgColor}
+                
             />
             {children}
             {shouldShowDesktopTitleArea ? <ListPaneTitleArea desktopTitle={desktopTitle} titleColor={titleColor} /> : null}

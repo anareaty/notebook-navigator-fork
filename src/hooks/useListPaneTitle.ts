@@ -101,6 +101,7 @@ interface UseListPaneTitleResult {
     showIcon: boolean;
     /** Color of the selected navigation item; undefined when the title color setting is off or no color applies */
     titleColor: string | undefined;
+    titleBgColor: string | undefined;
     selectionType: ItemType | null;
 }
 
@@ -395,6 +396,107 @@ export function useListPaneTitle({ folderDecorationModel, fileItemPillDecoration
         settings.virtualFolderColors
     ]);
 
+
+
+
+
+
+
+
+
+    // Добавить также цвет фона
+
+    const titleBgColor = useMemo((): string | undefined => {
+        // Forces recompute when folder note metadata or color records change.
+        void metadataVersion;
+        if (!settings.colorListPaneTitle) {
+            return undefined;
+        }
+
+        if (selectionState.selectionType === ItemType.FOLDER && selectionState.selectedFolder) {
+            const folderPath = selectionState.selectedFolder.path;
+            return resolveFolderDecorationColors({
+                model: folderDecorationModel,
+                folderPath,
+                color: undefined,
+                backgroundColor: metadataService.getFolderBackgroundColor(folderPath)
+            }).backgroundColor;
+        }
+
+        if (selectionState.selectionType === ItemType.TAG && selectionState.selectedTag) {
+            const tag = selectionState.selectedTag;
+            const tagsRootColor = settings.virtualFolderBackgroundColors[TAGS_ROOT_VIRTUAL_FOLDER_ID];
+            // The tagged collection is selected through the Tags root folder, so it shows that folder's color.
+            if (tag === TAGGED_TAG_ID) {
+                return applyRainbowOverlay({
+                    mode: fileItemPillDecorationModel.navRainbowMode,
+                    rainbowColor: fileItemPillDecorationModel.tagRainbowColors.rootColor,
+                    color: undefined,
+                    backgroundColor: tagsRootColor
+                }).backgroundColor;
+            }
+
+            const inheritsRootColor = settings.showAllTagsFolder && settings.inheritTagColors;
+            return resolveFileItemTagDecorationColors({
+                model: fileItemPillDecorationModel,
+                tagPath: tag,
+                color: undefined,
+                backgroundColor: metadataService.getTagBackgroundColor(tag) ?? undefined
+            }).backgroundColor;
+        }
+
+        if (selectionState.selectionType === ItemType.PROPERTY && selectionState.selectedProperty) {
+            const nodeId = selectionState.selectedProperty;
+            const propertiesRootColor = settings.virtualFolderBackgroundColors[PROPERTIES_ROOT_VIRTUAL_FOLDER_ID];
+            if (nodeId === PROPERTIES_ROOT_VIRTUAL_FOLDER_ID) {
+                return applyRainbowOverlay({
+                    mode: fileItemPillDecorationModel.navRainbowMode,
+                    rainbowColor: fileItemPillDecorationModel.propertyRainbowColors.rootColor,
+                    color: undefined,
+                    backgroundColor: propertiesRootColor
+                }).backgroundColor;
+            }
+
+            const inheritsRootColor = settings.showAllPropertiesFolder && settings.inheritPropertyColors;
+            return resolveFileItemPropertyDecorationColors({
+                model: fileItemPillDecorationModel,
+                nodeId,
+                color: undefined,
+                backgroundColor: metadataService.getPropertyBackgroundColor(nodeId) ?? undefined
+            }).backgroundColor;
+        }
+
+        return undefined;
+    }, [
+        fileItemPillDecorationModel,
+        folderDecorationModel,
+        metadataService,
+        metadataVersion,
+        selectionState.selectedFolder,
+        selectionState.selectedProperty,
+        selectionState.selectedTag,
+        selectionState.selectionType,
+        settings.colorListPaneTitle,
+        settings.inheritPropertyColors,
+        settings.inheritTagColors,
+        settings.showAllPropertiesFolder,
+        settings.showAllTagsFolder,
+        settings.virtualFolderColors
+    ]);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     const { desktopTitle, breadcrumbSegments } = useMemo<ListPaneTitleMemoResult>(() => {
         // Forces recompute when folder note metadata changes in IndexedDB.
         void metadataVersion;
@@ -584,6 +686,7 @@ export function useListPaneTitle({ folderDecorationModel, fileItemPillDecoration
         breadcrumbSegments,
         iconName,
         titleColor,
+        titleBgColor,
         showIcon:
             (selectionState.selectionType === ItemType.FOLDER && settings.showFolderIcons && iconName.length > 0) ||
             (selectionState.selectionType === ItemType.TAG && settings.showTagIcons && iconName.length > 0) ||
